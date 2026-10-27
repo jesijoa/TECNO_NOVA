@@ -1235,7 +1235,8 @@ function actualizarContadorCarrito() {
  */
 function calcularTotalesCarrito() {
   const subtotal = carrito.reduce((acc, c) => acc + c.subtotal, 0);
-  return { subtotal, descuento: 0, baseConDescuento: subtotal, iva: 0, total: subtotal };
+  const iva = Math.round(subtotal * 0.19);
+  return { subtotal, descuento: 0, baseConDescuento: subtotal, iva, total: subtotal + iva };
 }
 
 /**
