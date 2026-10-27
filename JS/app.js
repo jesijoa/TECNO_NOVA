@@ -26,8 +26,9 @@ function mostrarPantalla(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Actualizar barra de navegación inferior
+   // Actualizar barra de navegación inferior
   actualizarNavInferior(id);
+  actualizarNombreEncabezado();
 
   // Si se navega al perfil, refrescar sus datos con lo guardado en localStorage
   if (id === 'pantalla-perfil') {
@@ -1973,3 +1974,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   console.log('✅ Tecno Nova iniciado correctamente. GA6-220501096-AA3');
 });
+
+
+function actualizarNombreEncabezado() {
+  const span = document.getElementById('header-nombre-usuario');
+  if (!span) return;
+  try {
+    const cliente = JSON.parse(localStorage.getItem('tecnoNovaCliente') || 'null');
+    const nombre = cliente && cliente.nombre ? cliente.nombre : '';
+    span.textContent = nombre.split(' ')[0];
+    span.title = nombre;
+  } catch (e) {
+    span.textContent = '';
+  }
+}
