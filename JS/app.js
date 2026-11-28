@@ -1,3 +1,8 @@
+// Dirección del backend: local en tu computador, Render cuando está publicado
+const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:3000'
+  : 'https://tecno-nova-backend.onrender.com';
+
 /* ================================================
 TECNO NOVA - Validaciones e interacciones JS
    GA6-220501096-AA3 | SENA ADSO Ficha 3235887
@@ -216,7 +221,7 @@ async function manejarLogin() {
   btn.disabled = true;
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/auth/login', {
+    const respuesta = await fetch(API_BASE + '/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ correo: email, contrasena: contrasena }),
@@ -257,7 +262,7 @@ async function renderPerfil() {
     const token = localStorage.getItem('tecnoNovaToken');
     const id_cliente = clienteLocal.id_cliente;
 
-    const respuesta = await fetch(`http://localhost:3000/api/pedidos/cliente/${id_cliente}`, {
+    const respuesta = await fetch(`${API_BASE}/api/pedidos/cliente/${id_cliente}`, {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const pedidos = await respuesta.json();
@@ -394,7 +399,7 @@ async function manejarRegistro() {
   const usuarioGenerado = correoLimpio.split('@')[0];
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/clientes', {
+    const respuesta = await fetch(API_BASE + '/api/clientes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -769,7 +774,7 @@ function mapearCategoria(nombreCategoria) {
 async function cargarProductos() {
   try {
     const token = localStorage.getItem('tecnoNovaToken');
-    const respuesta = await fetch('http://localhost:3000/api/productos', {
+    const respuesta = await fetch(API_BASE + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const resultado = await respuesta.json();
@@ -986,7 +991,7 @@ async function guardarResena() {
   btn.disabled = true;
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/comentarios', {
+    const respuesta = await fetch(API_BASE + '/api/comentarios', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1026,7 +1031,7 @@ async function eliminarResena(id) {
   const token = localStorage.getItem('tecnoNovaToken');
 
   try {
-    const respuesta = await fetch(`http://localhost:3000/api/comentarios/${id}`, {
+    const respuesta = await fetch(`${API_BASE}/api/comentarios/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` },
     });
@@ -1082,7 +1087,7 @@ async function renderizarResenas(productoId) {
   listaEl.innerHTML = '';
 
   try {
-    const respuesta = await fetch(`http://localhost:3000/api/comentarios/producto/${productoId}`, {
+    const respuesta = await fetch(`${API_BASE}/api/comentarios/producto/${productoId}`, {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const resultado = await respuesta.json();
@@ -1158,7 +1163,7 @@ async function renderizarResenas(productoId) {
 async function sincronizarCarrito() {
   try {
     const token = localStorage.getItem('tecnoNovaToken');
-    const respuesta = await fetch('http://localhost:3000/api/carrito', {
+    const respuesta = await fetch(API_BASE + '/api/carrito', {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const resultado = await respuesta.json();
@@ -1187,7 +1192,7 @@ async function agregarAlCarrito(id, cantidad) {
   const token = localStorage.getItem('tecnoNovaToken');
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/carrito/items', {
+    const respuesta = await fetch(API_BASE + '/api/carrito/items', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1307,12 +1312,12 @@ async function cambiarCantidadCarrito(idDetalle, delta) {
 
   try {
     if (nuevaCantidad <= 0) {
-      await fetch(`http://localhost:3000/api/carrito/items/${idDetalle}`, {
+      await fetch(`${API_BASE}/api/carrito/items/${idDetalle}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` },
       });
     } else {
-      await fetch(`http://localhost:3000/api/carrito/items/${idDetalle}`, {
+      await fetch(`${API_BASE}/api/carrito/items/${idDetalle}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1449,7 +1454,7 @@ async function confirmarPago() {
   const token = localStorage.getItem('tecnoNovaToken');
 
   try {
-    const respuestaCompra = await fetch('http://localhost:3000/api/carrito/confirmar-compra', {
+    const respuestaCompra = await fetch(API_BASE + '/api/carrito/confirmar-compra', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${token}` },
     });
@@ -1464,7 +1469,7 @@ async function confirmarPago() {
 
     const idPedido = resultadoCompra.data.id_pedido;
 
-    const respuestaPago = await fetch('http://localhost:3000/api/pagos', {
+    const respuestaPago = await fetch(API_BASE + '/api/pagos', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1574,7 +1579,7 @@ async function guardarDatosPerfil() {
   const token = localStorage.getItem('tecnoNovaToken');
 
   try {
-    const respuesta = await fetch(`http://localhost:3000/api/clientes/${clienteLocal.id_cliente}`, {
+    const respuesta = await fetch(`${API_BASE}/api/clientes/${clienteLocal.id_cliente}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -1609,7 +1614,7 @@ async function renderHistorialCompras() {
   if (!clienteLocal) return;
 
   try {
-    const respuesta = await fetch(`http://localhost:3000/api/pedidos/cliente/${clienteLocal.id_cliente}`, {
+    const respuesta = await fetch(`${API_BASE}/api/pedidos/cliente/${clienteLocal.id_cliente}`, {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const resultado = await respuesta.json();
@@ -1626,7 +1631,7 @@ async function renderHistorialCompras() {
     }
 
     const pedidosConDetalle = await Promise.all(pedidos.map(async (p) => {
-      const detResp = await fetch(`http://localhost:3000/api/pedidos/${p.id_pedido}`, {
+      const detResp = await fetch(`${API_BASE}/api/pedidos/${p.id_pedido}`, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
       const detResult = await detResp.json();
@@ -1692,7 +1697,7 @@ async function radicarServicioTecnico() {
   btn.disabled = true;
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/servicio-tecnico', {
+    const respuesta = await fetch(API_BASE + '/api/servicio-tecnico', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1738,7 +1743,7 @@ async function renderizarMisSolicitudes() {
   cont.innerHTML = '<p style="font-size:13px; color:var(--color-texto-secundario);">Cargando tus solicitudes...</p>';
 
   try {
-    const respuesta = await fetch('http://localhost:3000/api/servicio-tecnico/mis-solicitudes', {
+    const respuesta = await fetch(API_BASE + '/api/servicio-tecnico/mis-solicitudes', {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     const resultado = await respuesta.json();
